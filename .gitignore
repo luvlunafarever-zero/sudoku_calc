@@ -1,0 +1,76 @@
+# Office cache
+~$*
+
+# customized path
+# temp file
+.clinerules
+/_vibe-coding
+
+# vscode stuff
+*.code-workspace
+
+# Visual Studio hidden / user-specific files
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# Build results
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]uild/
+[Ll]og/
+[Ll]ogs/
+
+# NuGet / package restore outputs
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+
+# Test / coverage / analysis outputs
+TestResults/
+*.VisualState.xml
+TestResult.xml
+*.coverage
+*.coveragexml
+*.vsp
+*.psess
+*.sap
+
+# ReSharper / Rider user files
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# Publish / Azure publish files
+*.pubxml
+*.publishproj
+*.azurePubxml
+
+# Visual Studio cache / temp files
+*.cache
+*.tlog
+*.lastbuildstate
+*.unsuccessfulbuild
+*.pdb
+*.idb
+*.ilk
+*.exp
+*.ipdb
+*.iobj
