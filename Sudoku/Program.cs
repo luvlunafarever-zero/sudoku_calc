@@ -339,6 +339,22 @@ namespace Sudoku
             Debug.WriteLine("*************************[SumScores]:" + iSumScores);
             Debug.WriteLine("*************************[CellsAreProcessed]:" + iCountUnfixedCells);
 
+            // fallback: every unfixed cell can have the full score (e.g. an empty board),
+            // so no cell is lower than the initial min score and targetEleID stays empty.
+            // Pick any unfixed cell to guess instead of passing an empty target ID on.
+            if (true == bRet && String.IsNullOrEmpty(targetEleID) && 0 < iCountUnfixedCells)
+            {
+                foreach (KeyValuePair<string, Element> kv in _boardDict)
+                {
+                    if (kv.Value.isFixed == false)
+                    {
+                        targetEleID = kv.Value.coordinateID();
+                        iMinScore = kv.Value.GetScore();
+                        break;
+                    }
+                }
+            }
+
             minScore = iMinScore;
             targetCellID = targetEleID;
             remainCellCnt = iCountUnfixedCells;
@@ -568,7 +584,10 @@ namespace Sudoku
         public void SetUncertainValue2Cell(string eleID)
         {
             Element ele;
-            _boardDict.TryGetValue(eleID, out ele);
+            if (String.IsNullOrEmpty(eleID) || !_boardDict.TryGetValue(eleID, out ele))
+            {
+                throw new InvalidOperationException("No valid target cell: [" + eleID + "]");
+            }
 
             ele.SetValueWithAvailableValues(_iOffsetIndex);
             Debug.WriteLine("+++++++++++++++++++++++++++++TRY value:" + ele.value);
@@ -620,6 +639,11 @@ namespace Sudoku
         /// <param name="id"></param>
         public void AddHistoryRecord(string id)
         {
+            if (String.IsNullOrEmpty(id) || !_boardDict.ContainsKey(id))
+            {
+                throw new InvalidOperationException("No valid target cell: [" + id + "]");
+            }
+
             CopyRecord cpyRecord = new CopyRecord(_boardDict, _areaDict, _rowDict, _colDict, id);
             _copyRecords.AddLast(cpyRecord);
             _iOffsetIndex = 0;  //reset offset index
